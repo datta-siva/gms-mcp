@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gms-mcp-deployment
+  namespace: gms-mcp
+  labels:
+    app: gms-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gms-mcp
+  template:
+    metadata:
+      labels:
+        app: gms-mcp
+    spec:
+      containers:
+        - name: gms-mcp
+          image: 373649774679.dkr.ecr.ap-south-1.amazonaws.com/gms-mcp:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8001  # update if your app listens on another port

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gms-mcp-service
+  namespace: gms-mcp
+spec:
+  type: ClusterIP   # 🔹 change from LoadBalancer → ClusterIP
+  ports:
+    - port: 80        # external port exposed via Ingress
+      targetPort: 8001 # internal container port (update if your app uses different port)
+  selector:
+    app: gms-mcp
